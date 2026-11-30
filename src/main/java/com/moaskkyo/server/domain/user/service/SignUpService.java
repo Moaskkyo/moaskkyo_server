@@ -1,6 +1,8 @@
 package com.moaskkyo.server.domain.user.service;
 
 import com.moaskkyo.server.domain.admin.domain.repository.AdminRepository;
+import com.moaskkyo.server.domain.calendar.domain.CalendarSetting;
+import com.moaskkyo.server.domain.calendar.domain.repository.CalendarSettingRepository;
 import com.moaskkyo.server.domain.school.domain.School;
 import com.moaskkyo.server.domain.school.domain.repository.SchoolRepository;
 import com.moaskkyo.server.domain.user.domain.UserSetting;
@@ -28,6 +30,7 @@ public class SignUpService {
     private final UserRepository userRepository;
     private final AdminRepository adminRepository;
     private final UserSettingRepository userSettingRepository;
+    private final CalendarSettingRepository calendarSettingRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider jwtTokenProvider;
 
@@ -64,6 +67,7 @@ public class SignUpService {
 
         userRepository.saveAndFlush(user);
         userSettingRepository.save(UserSetting.createDefault(user));
+        calendarSettingRepository.save(CalendarSetting.builder().user(user).build());
 
         IssuedTokens tokens = jwtTokenProvider.issue(user.getUserId(), Role.STUDENT);
         return SignUpResponse.of(user, tokens);
