@@ -28,7 +28,8 @@ public class SecurityConfig {
             "/api/user/signup",
             "/api/user/login",
             "/api/user/refresh",
-            "/api/admin/login");
+            "/api/admin/login",
+            "/api/admin/refresh");
 
     private final RestAuthenticationEntryPoint authenticationEntryPoint;
     private final RestAccessDeniedHandler accessDeniedHandler;
