@@ -13,6 +13,8 @@ import com.moaskkyo.server.domain.calendar.presentation.dto.request.CreateCalend
 import com.moaskkyo.server.domain.calendar.service.CreateCalendarDetailService;
 import com.moaskkyo.server.domain.calendar.presentation.dto.response.GetCalendarDetailResponse;
 import com.moaskkyo.server.domain.calendar.service.GetCalendarDetailService;
+import com.moaskkyo.server.domain.calendar.presentation.dto.request.UpdateCalendarDetailRequest;
+import com.moaskkyo.server.domain.calendar.service.UpdateCalendarDetailService;
 import com.moaskkyo.server.global.auth.JwtTokenProvider;
 import com.moaskkyo.server.global.auth.Role;
 import java.time.LocalDate;
@@ -23,6 +25,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -41,6 +44,7 @@ public class CalendarController {
     private final UpdateCalendarSettingService updateCalendarSettingService;
     private final GetCalendarDetailService getCalendarDetailService;
     private final CreateCalendarDetailService createCalendarDetailService;
+    private final UpdateCalendarDetailService updateCalendarDetailService;
 
     @GetMapping("/academics")
     @ResponseStatus(HttpStatus.OK)
@@ -105,5 +109,16 @@ public class CalendarController {
         Long userId = Long.valueOf(jwt.getSubject());
         Role role = Role.valueOf(jwt.getClaimAsString(JwtTokenProvider.CLAIM_ROLE));
         createCalendarDetailService.execute(userId, role, request);
+    }
+
+    @PatchMapping("/details/{calendarDetailId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void updateCalendarDetail(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable Long calendarDetailId,
+            @RequestBody UpdateCalendarDetailRequest request) {
+        Long userId = Long.valueOf(jwt.getSubject());
+        Role role = Role.valueOf(jwt.getClaimAsString(JwtTokenProvider.CLAIM_ROLE));
+        updateCalendarDetailService.execute(userId, role, calendarDetailId, request);
     }
 }
