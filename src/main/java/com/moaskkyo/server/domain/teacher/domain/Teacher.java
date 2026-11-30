@@ -1,6 +1,8 @@
 package com.moaskkyo.server.domain.teacher.domain;
 
+import com.moaskkyo.server.domain.place.domain.Place;
 import com.moaskkyo.server.domain.school.domain.School;
+import com.moaskkyo.server.domain.subject.domain.Subject;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -21,7 +23,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Teacher {
 
-    // TODO: Place, Subject 엔티티가 추가되면 ERD대로 place_id, subject_id 연관관계를 넣는다.
+    public static final int NAME_MAX_LENGTH = 255;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -32,22 +34,35 @@ public class Teacher {
     @JoinColumn(name = "school_id", nullable = false)
     private School school;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "place_id")
+    private Place place;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "subject_id")
+    private Subject subject;
+
     // 화면에 보일 이름은 접미사까지 붙인 getDisplayName() 을 쓴다.
     // 접미사가 빠진 이름이 새어 나가지 않도록 getter 를 만들지 않는다.
     @Getter(AccessLevel.NONE)
-    @Column(name = "name", nullable = false)
+    @Column(name = "name", nullable = false, length = NAME_MAX_LENGTH)
     private String name;
 
     // 동명이인을 구분하는 접미사(A~Z). 중복이 없으면 비어 있다.
-    @Getter(AccessLevel.NONE)
     @Column(name = "suffix", length = 1)
     private String suffix;
 
     @Builder
-    private Teacher(School school, String name, String suffix) {
+    private Teacher(School school, String name, String suffix, Subject subject, Place place) {
         this.school = school;
         this.name = name;
         this.suffix = suffix;
+        this.subject = subject;
+        this.place = place;
+    }
+
+    public void assignSuffix(char suffix) {
+        this.suffix = String.valueOf(suffix);
     }
 
     public String getDisplayName() {

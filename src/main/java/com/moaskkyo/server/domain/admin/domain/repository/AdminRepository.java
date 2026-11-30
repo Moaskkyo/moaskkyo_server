@@ -12,4 +12,7 @@ public interface AdminRepository extends JpaRepository<Admin, Long> {
 
     @Query("select a from Admin a join fetch a.school where a.phoneNumber = :phoneNumber")
     Optional<Admin> findWithSchoolByPhoneNumber(@Param("phoneNumber") String phoneNumber);
+
+    @Query("select a.school.schoolId from Admin a where a.adminId = :adminId")
+    Optional<Long> findSchoolIdByAdminId(@Param("adminId") Long adminId);
 }
