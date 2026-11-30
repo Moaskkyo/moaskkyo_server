@@ -13,6 +13,8 @@ public interface TeacherRepository extends JpaRepository<Teacher, Long> {
     @Query("select t from Teacher t join fetch t.school where t.teacherId = :teacherId")
     Optional<Teacher> findWithSchoolByTeacherId(@Param("teacherId") Long teacherId);
 
+    Optional<Teacher> findByTeacherIdAndSchool(Long teacherId, School school);
+
     List<Teacher> findAllBySchoolAndNameOrderByTeacherId(School school, String name);
 
     @Query("""
