@@ -1,7 +1,6 @@
 package com.moaskkyo.server.domain.teacher.presentation.dto.request;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 import com.moaskkyo.server.domain.place.domain.Place;
 import com.moaskkyo.server.domain.teacher.domain.Teacher;
 import jakarta.validation.constraints.NotBlank;
@@ -26,25 +25,49 @@ public class CreateTeacherRequest {
 
     private Boolean confirmSameName;
 
-    @JsonCreator
-    private CreateTeacherRequest(
-            @JsonProperty("name") JsonNode name,
-            @JsonProperty("subjectId") JsonNode subjectId,
-            @JsonProperty("floor") JsonNode floor,
-            @JsonProperty("officeName") JsonNode officeName,
-            @JsonProperty("confirmSameName") JsonNode confirmSameName) {
-        if ((isPresent(name) && !name.isString())
-                || (isPresent(subjectId) && !(subjectId.isIntegralNumber() && subjectId.canConvertToLong()))
-                || (isPresent(floor) && !(floor.isIntegralNumber() && floor.canConvertToInt()))
-                || (isPresent(officeName) && !officeName.isString())
-                || (isPresent(confirmSameName) && !confirmSameName.isBoolean())) {
-            throw new IllegalArgumentException("선생님 등록 요청의 입력 형식을 확인해 주세요.");
+    // Jackson의 숫자→문자열, 소수→정수 변환을 이 요청에서 막는다.
+    @JsonSetter("name")
+    private void setName(JsonNode value) {
+        this.name = readText(value, "선생님 이름");
+    }
+
+    @JsonSetter("officeName")
+    private void setOfficeName(JsonNode value) {
+        this.officeName = readText(value, "교무실 이름");
+    }
+
+    @JsonSetter("subjectId")
+    private void setSubjectId(JsonNode value) {
+        if (!isPresent(value)) {
+            this.subjectId = null;
+            return;
         }
-        this.name = isPresent(name) ? name.asString().strip() : null;
-        this.subjectId = isPresent(subjectId) ? subjectId.asLong() : null;
-        this.floor = isPresent(floor) ? floor.asInt() : null;
-        this.officeName = isPresent(officeName) ? officeName.asString().strip() : null;
-        this.confirmSameName = isPresent(confirmSameName) ? confirmSameName.asBoolean() : null;
+        if (!value.isIntegralNumber() || !value.canConvertToLong()) {
+            throw new IllegalArgumentException("과목 ID는 정수로 입력해 주세요.");
+        }
+        this.subjectId = value.asLong();
+    }
+
+    @JsonSetter("floor")
+    private void setFloor(JsonNode value) {
+        if (!isPresent(value)) {
+            this.floor = null;
+            return;
+        }
+        if (!value.isIntegralNumber() || !value.canConvertToInt()) {
+            throw new IllegalArgumentException("층은 정수로 입력해 주세요.");
+        }
+        this.floor = value.asInt();
+    }
+
+    private static String readText(JsonNode value, String label) {
+        if (!isPresent(value)) {
+            return null;
+        }
+        if (!value.isString()) {
+            throw new IllegalArgumentException(label + "은 문자열로 입력해 주세요.");
+        }
+        return value.asString().strip();
     }
 
     private static boolean isPresent(JsonNode value) {
