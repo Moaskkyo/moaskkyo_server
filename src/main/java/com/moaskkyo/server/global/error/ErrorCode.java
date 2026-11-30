@@ -29,6 +29,8 @@ public enum ErrorCode {
     PLACE_ALREADY_EXISTS(HttpStatus.CONFLICT, "같은 층에 같은 이름의 교무실이 이미 있어요."),
     TEACHER_SAME_NAME_EXISTS(HttpStatus.CONFLICT, "같은 이름의 선생님이 이미 있어요. 다른 분인지 확인해 주세요."),
     TEACHER_SAME_NAME_LIMIT_REACHED(HttpStatus.CONFLICT, "같은 이름으로 등록할 수 있는 선생님 수를 초과했어요."),
+    USER_DDAY_NOT_FOUND(HttpStatus.NOT_FOUND, "D-day를 찾을 수 없어요."),
+    USER_DDAY_ALREADY_EXISTS(HttpStatus.CONFLICT, "이미 D-day로 등록한 일정이에요."),
     EXTERNAL_API_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "일정 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요."),
 
     FORBIDDEN(HttpStatus.FORBIDDEN, "접근할 수 없어요."),
