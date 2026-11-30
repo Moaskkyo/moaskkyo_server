@@ -23,6 +23,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Assessment {
 
+    public static final int CONTENT_MAX_LENGTH = 500;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "assessment_id")
@@ -51,9 +53,13 @@ public class Assessment {
     @Column(name = "end_date", nullable = false)
     private LocalDate endDate;
 
+    // 관리자가 작성하는 상세 내용. 없을 수 있다.
+    @Column(name = "content", length = CONTENT_MAX_LENGTH)
+    private String content;
+
     @Builder
     private Assessment(School school, Subject subject, int schoolYear, int grade,
-                       String title, LocalDate startDate, LocalDate endDate) {
+                       String title, LocalDate startDate, LocalDate endDate, String content) {
         this.school = school;
         this.subject = subject;
         this.schoolYear = schoolYear;
@@ -61,5 +67,6 @@ public class Assessment {
         this.title = title;
         this.startDate = startDate;
         this.endDate = endDate;
+        this.content = content;
     }
 }
