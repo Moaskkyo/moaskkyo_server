@@ -15,6 +15,7 @@ import com.moaskkyo.server.domain.calendar.presentation.dto.response.GetCalendar
 import com.moaskkyo.server.domain.calendar.service.GetCalendarDetailService;
 import com.moaskkyo.server.domain.calendar.presentation.dto.request.UpdateCalendarDetailRequest;
 import com.moaskkyo.server.domain.calendar.service.UpdateCalendarDetailService;
+import com.moaskkyo.server.domain.calendar.service.DeleteCalendarDetailService;
 import com.moaskkyo.server.global.auth.JwtTokenProvider;
 import com.moaskkyo.server.global.auth.Role;
 import java.time.LocalDate;
@@ -23,6 +24,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -45,6 +47,7 @@ public class CalendarController {
     private final GetCalendarDetailService getCalendarDetailService;
     private final CreateCalendarDetailService createCalendarDetailService;
     private final UpdateCalendarDetailService updateCalendarDetailService;
+    private final DeleteCalendarDetailService deleteCalendarDetailService;
 
     @GetMapping("/academics")
     @ResponseStatus(HttpStatus.OK)
@@ -120,5 +123,15 @@ public class CalendarController {
         Long userId = Long.valueOf(jwt.getSubject());
         Role role = Role.valueOf(jwt.getClaimAsString(JwtTokenProvider.CLAIM_ROLE));
         updateCalendarDetailService.execute(userId, role, calendarDetailId, request);
+    }
+
+    @DeleteMapping("/details/{calendarDetailId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteCalendarDetail(
+            @AuthenticationPrincipal Jwt jwt,
+            @PathVariable Long calendarDetailId) {
+        Long userId = Long.valueOf(jwt.getSubject());
+        Role role = Role.valueOf(jwt.getClaimAsString(JwtTokenProvider.CLAIM_ROLE));
+        deleteCalendarDetailService.execute(userId, role, calendarDetailId);
     }
 }
