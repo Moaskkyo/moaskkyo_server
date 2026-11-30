@@ -22,6 +22,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Academic {
 
+    public static final int CONTENT_MAX_LENGTH = 500;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "academic_id")
@@ -40,11 +42,16 @@ public class Academic {
     @Column(name = "end_date", nullable = false)
     private LocalDate endDate;
 
+    // 관리자가 작성하는 상세 내용. 없을 수 있다.
+    @Column(name = "content", length = CONTENT_MAX_LENGTH)
+    private String content;
+
     @Builder
-    private Academic(School school, String title, LocalDate startDate, LocalDate endDate) {
+    private Academic(School school, String title, LocalDate startDate, LocalDate endDate, String content) {
         this.school = school;
         this.title = title;
         this.startDate = startDate;
         this.endDate = endDate;
+        this.content = content;
     }
 }
