@@ -42,8 +42,7 @@ public class Teacher {
     @JoinColumn(name = "subject_id")
     private Subject subject;
 
-    // 화면에 보일 이름은 접미사까지 붙인 getDisplayName() 을 쓴다.
-    // 접미사가 빠진 이름이 새어 나가지 않도록 getter 를 만들지 않는다.
+    // 원래 이름은 관리자 편집에 사용하고, 화면 표시에는 getDisplayName()을 사용한다.
     @Getter(AccessLevel.NONE)
     @Column(name = "name", nullable = false, length = NAME_MAX_LENGTH)
     private String name;
@@ -59,6 +58,10 @@ public class Teacher {
         this.suffix = suffix;
         this.subject = subject;
         this.place = place;
+    }
+
+    public String getOriginalName() {
+        return name;
     }
 
     public void assignSuffix(char suffix) {

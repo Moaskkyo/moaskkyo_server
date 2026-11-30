@@ -14,4 +14,18 @@ public interface TeacherRepository extends JpaRepository<Teacher, Long> {
     Optional<Teacher> findWithSchoolByTeacherId(@Param("teacherId") Long teacherId);
 
     List<Teacher> findAllBySchoolAndNameOrderByTeacherId(School school, String name);
+
+    @Query("""
+            select t from Teacher t
+            left join fetch t.subject
+            left join fetch t.place p
+            where t.school.schoolId = :schoolId
+              and (:namePrefix is null or locate(:namePrefix, concat(t.name, coalesce(t.suffix, ''))) = 1)
+              and (:floor is null or p.floor = :floor)
+            order by t.name asc, t.suffix asc, t.teacherId asc
+            """)
+    List<Teacher> findAllForAdmin(
+            @Param("schoolId") Long schoolId,
+            @Param("namePrefix") String namePrefix,
+            @Param("floor") Integer floor);
 }
