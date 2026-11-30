@@ -10,4 +10,6 @@ public interface CalendarDetailRepository extends JpaRepository<CalendarDetail, 
     boolean existsByUserAndNeisKey(User user, String neisKey);
 
     Optional<CalendarDetail> findByUserAndNeisKey(User user, String neisKey);
+
+    Optional<CalendarDetail> findByCalendarDetailIdAndUser(Long calendarDetailId, User user);
 }

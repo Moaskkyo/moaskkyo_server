@@ -49,4 +49,9 @@ public class CalendarDetail {
         this.neisKey = neisKey;
         this.content = content;
     }
+
+    // 메모가 연결된 일정(neis_key)은 바꾸지 않고 내용만 수정한다.
+    public void updateContent(String content) {
+        this.content = content;
+    }
 }
