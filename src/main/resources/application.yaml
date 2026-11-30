@@ -10,7 +10,7 @@ spring:
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: ${DB_DDL_AUTO:none}
+      ddl-auto: ${DB_DDL_AUTO:update}
   jackson:
     mapper:
       # 요청 본문의 "true"(문자열), 1(숫자)을 Boolean 등으로 바꿔 받지 않고 400으로 거절한다.
