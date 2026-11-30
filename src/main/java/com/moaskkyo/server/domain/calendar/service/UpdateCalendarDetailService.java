@@ -26,19 +26,12 @@ public class UpdateCalendarDetailService {
             throw new BusinessException(ErrorCode.FORBIDDEN);
         }
 
-        String content = request.getContent();
-        if (content == null
-                || content.isBlank()
-                || content.length() > CalendarDetail.CONTENT_MAX_LENGTH) {
-            throw new BusinessException(ErrorCode.VALIDATION_FAILED);
-        }
-
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND));
         // 다른 사람의 메모는 없는 메모와 같은 404로 응답한다.
         CalendarDetail calendarDetail = calendarDetailRepository.findByCalendarDetailIdAndUser(calendarDetailId, user)
                 .orElseThrow(() -> new BusinessException(ErrorCode.CALENDAR_DETAIL_NOT_FOUND));
 
-        calendarDetail.updateContent(content);
+        calendarDetail.updateContent(request.getContent());
     }
 }
