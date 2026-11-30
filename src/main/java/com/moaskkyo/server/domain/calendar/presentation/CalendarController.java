@@ -11,6 +11,8 @@ import com.moaskkyo.server.domain.calendar.presentation.dto.response.UpdateCalen
 import com.moaskkyo.server.domain.calendar.service.UpdateCalendarSettingService;
 import com.moaskkyo.server.domain.calendar.presentation.dto.request.CreateCalendarDetailRequest;
 import com.moaskkyo.server.domain.calendar.service.CreateCalendarDetailService;
+import com.moaskkyo.server.domain.calendar.presentation.dto.response.GetCalendarDetailResponse;
+import com.moaskkyo.server.domain.calendar.service.GetCalendarDetailService;
 import com.moaskkyo.server.global.auth.JwtTokenProvider;
 import com.moaskkyo.server.global.auth.Role;
 import java.time.LocalDate;
@@ -37,6 +39,7 @@ public class CalendarController {
     private final GetAssessmentScheduleListService getAssessmentScheduleListService;
     private final GetBirthdayListService getBirthdayListService;
     private final UpdateCalendarSettingService updateCalendarSettingService;
+    private final GetCalendarDetailService getCalendarDetailService;
     private final CreateCalendarDetailService createCalendarDetailService;
 
     @GetMapping("/academics")
@@ -80,6 +83,18 @@ public class CalendarController {
         Long userId = Long.valueOf(jwt.getSubject());
         Role role = Role.valueOf(jwt.getClaimAsString(JwtTokenProvider.CLAIM_ROLE));
         return updateCalendarSettingService.execute(userId, role, request);
+    }
+
+    @GetMapping("/details")
+    @ResponseStatus(HttpStatus.OK)
+    public GetCalendarDetailResponse getCalendarDetail(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestParam(required = false) Long assessmentId,
+            @RequestParam(required = false) Long academicId,
+            @RequestParam(required = false) String neisKey) {
+        Long userId = Long.valueOf(jwt.getSubject());
+        Role role = Role.valueOf(jwt.getClaimAsString(JwtTokenProvider.CLAIM_ROLE));
+        return getCalendarDetailService.execute(userId, role, assessmentId, academicId, neisKey);
     }
 
     @PostMapping("/details")
