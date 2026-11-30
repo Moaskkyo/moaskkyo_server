@@ -20,6 +20,8 @@ public class AdminLoginResponse {
     private final Long adminId;
     private final String name;
     private final String schoolName;
+    private final String atptCode;
+    private final String schoolCode;
 
     public static AdminLoginResponse of(Admin admin, IssuedTokens tokens) {
         return AdminLoginResponse.builder()
@@ -31,6 +33,8 @@ public class AdminLoginResponse {
                 .adminId(admin.getAdminId())
                 .name(admin.getName())
                 .schoolName(admin.getSchool().getName())
+                .atptCode(admin.getSchool().getAtptCode())
+                .schoolCode(admin.getSchool().getSchoolCode())
                 .build();
     }
 }
