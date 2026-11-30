@@ -10,5 +10,7 @@ public interface PlaceRepository extends JpaRepository<Place, Long> {
 
     boolean existsBySchoolAndTypeAndFloorAndName(School school, PlaceType type, int floor, String name);
 
+    boolean existsBySchoolSchoolIdAndTypeAndFloor(Long schoolId, PlaceType type, int floor);
+
     Optional<Place> findBySchoolAndTypeAndFloorAndName(School school, PlaceType type, int floor, String name);
 }
