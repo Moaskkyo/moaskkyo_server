@@ -1,0 +1,18 @@
+package com.moaskkyo.server.domain.supervisor.domain.repository;
+
+import com.moaskkyo.server.domain.supervisor.domain.Supervisor;
+import java.time.LocalDate;
+import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+public interface SupervisorRepository extends JpaRepository<Supervisor, Long> {
+
+    // supervisor 에는 학교가 없어 선생님을 거쳐 소속 학교를 가려낸다.
+    @Query("select s from Supervisor s join fetch s.teacher t "
+            + "where t.school.schoolId = :schoolId and s.date = :date "
+            + "order by s.floor asc, s.supervisorId asc")
+    List<Supervisor> findAllWithTeacherBySchoolIdAndDate(@Param("schoolId") Long schoolId,
+                                                         @Param("date") LocalDate date);
+}

@@ -32,12 +32,25 @@ public class Teacher {
     @JoinColumn(name = "school_id", nullable = false)
     private School school;
 
+    // 화면에 보일 이름은 접미사까지 붙인 getDisplayName() 을 쓴다.
+    // 접미사가 빠진 이름이 새어 나가지 않도록 getter 를 만들지 않는다.
+    @Getter(AccessLevel.NONE)
     @Column(name = "name", nullable = false)
     private String name;
 
+    // 동명이인을 구분하는 접미사(A~Z). 중복이 없으면 비어 있다.
+    @Getter(AccessLevel.NONE)
+    @Column(name = "suffix", length = 1)
+    private String suffix;
+
     @Builder
-    private Teacher(School school, String name) {
+    private Teacher(School school, String name, String suffix) {
         this.school = school;
         this.name = name;
+        this.suffix = suffix;
+    }
+
+    public String getDisplayName() {
+        return suffix == null ? name : name + suffix;
     }
 }
