@@ -1,0 +1,11 @@
+package com.moaskkyo.server.domain.place.domain.repository;
+
+import com.moaskkyo.server.domain.place.domain.Place;
+import com.moaskkyo.server.domain.place.domain.PlaceType;
+import com.moaskkyo.server.domain.school.domain.School;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface PlaceRepository extends JpaRepository<Place, Long> {
+
+    boolean existsBySchoolAndTypeAndFloorAndName(School school, PlaceType type, int floor, String name);
+}

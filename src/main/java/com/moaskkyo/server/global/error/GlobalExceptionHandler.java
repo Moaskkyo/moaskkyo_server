@@ -1,5 +1,6 @@
 package com.moaskkyo.server.global.error;
 
+import com.moaskkyo.server.domain.place.domain.Place;
 import java.util.List;
 import java.util.Locale;
 import lombok.extern.slf4j.Slf4j;
@@ -71,6 +72,9 @@ public class GlobalExceptionHandler {
         }
         if (detail.contains(UK_CALENDAR_DETAIL_USER_NEIS_KEY)) {
             return toResponse(ErrorCode.CALENDAR_DETAIL_ALREADY_EXISTS);
+        }
+        if (detail.contains(Place.UNIQUE_SCHOOL_TYPE_FLOOR_NAME)) {
+            return toResponse(ErrorCode.PLACE_ALREADY_EXISTS);
         }
         log.error("처리하지 못한 DB 무결성 오류", e);
         return toResponse(ErrorCode.INTERNAL_SERVER_ERROR);
