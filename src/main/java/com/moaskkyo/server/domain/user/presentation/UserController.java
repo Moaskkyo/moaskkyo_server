@@ -14,8 +14,6 @@ import com.moaskkyo.server.domain.user.service.LoginService;
 import com.moaskkyo.server.domain.user.service.RefreshTokenService;
 import com.moaskkyo.server.domain.user.service.SignUpService;
 import com.moaskkyo.server.domain.user.service.VerifyInviteCodeService;
-import com.moaskkyo.server.global.error.BusinessException;
-import com.moaskkyo.server.global.error.ErrorCode;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -59,21 +57,14 @@ public class UserController {
 
     @PostMapping("/refresh")
     @ResponseStatus(HttpStatus.OK)
-    public RefreshTokenResponse refresh(@RequestBody RefreshTokenRequest request) {
+    public RefreshTokenResponse refresh(@Valid @RequestBody RefreshTokenRequest request) {
         return refreshTokenService.execute(request);
     }
 
     @GetMapping("/birthday")
     @ResponseStatus(HttpStatus.OK)
     public BirthdayResponse getBirthday(@AuthenticationPrincipal Jwt jwt) {
-        return getBirthdayService.execute(resolveUserId(jwt));
-    }
-
-    private Long resolveUserId(Jwt jwt) {
-        try {
-            return Long.valueOf(jwt.getSubject());
-        } catch (NumberFormatException | NullPointerException e) {
-            throw new BusinessException(ErrorCode.UNAUTHORIZED);
-        }
+        Long userId = Long.valueOf(jwt.getSubject());
+        return getBirthdayService.execute(userId);
     }
 }

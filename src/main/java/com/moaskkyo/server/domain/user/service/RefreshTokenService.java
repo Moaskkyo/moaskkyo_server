@@ -8,7 +8,6 @@ import com.moaskkyo.server.global.error.BusinessException;
 import com.moaskkyo.server.global.error.ErrorCode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
 
 @Service
 @RequiredArgsConstructor
@@ -17,10 +16,6 @@ public class RefreshTokenService {
     private final JwtTokenProvider jwtTokenProvider;
 
     public RefreshTokenResponse execute(RefreshTokenRequest request) {
-        if (!StringUtils.hasText(request.getRefreshToken())) {
-            throw new BusinessException(ErrorCode.VALIDATION_FAILED, "토큰을 확인해 주세요.");
-        }
-
         JwtTokenProvider.RefreshTokenClaims claims = jwtTokenProvider.parseRefreshToken(request.getRefreshToken());
 
         if (claims.role() != Role.STUDENT) {

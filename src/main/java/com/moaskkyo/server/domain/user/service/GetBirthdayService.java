@@ -20,7 +20,6 @@ public class GetBirthdayService {
 
     @Transactional(readOnly = true)
     public BirthdayResponse execute(Long userId) {
-
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.UNAUTHORIZED));
         return BirthdayResponse.builder()
