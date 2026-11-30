@@ -44,4 +44,20 @@ public class UserSetting {
         this.birthdayPublic = birthdayPublic;
         this.mainImage = mainImage;
     }
+
+    public static UserSetting createDefault(User user) {
+        return UserSetting.builder()
+                .user(user)
+                .birthdayPublic(true)
+                .mainImage(null)
+                .build();
+    }
+
+    public void changeBirthdayPublic(boolean birthdayPublic) {
+        this.birthdayPublic = birthdayPublic;
+    }
+
+    public void changeMainImage(String mainImage) {
+        this.mainImage = mainImage;
+    }
 }
