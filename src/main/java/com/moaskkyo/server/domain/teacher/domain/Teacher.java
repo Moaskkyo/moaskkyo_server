@@ -68,6 +68,23 @@ public class Teacher {
         this.suffix = String.valueOf(suffix);
     }
 
+    public void clearSuffix() {
+        this.suffix = null;
+    }
+
+    public void rename(String name, String suffix) {
+        this.name = name;
+        this.suffix = suffix;
+    }
+
+    public void changeSubject(Subject subject) {
+        this.subject = subject;
+    }
+
+    public void changePlace(Place place) {
+        this.place = place;
+    }
+
     public String getDisplayName() {
         return suffix == null ? name : name + suffix;
     }

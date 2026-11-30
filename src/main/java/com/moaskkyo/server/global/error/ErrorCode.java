@@ -21,6 +21,7 @@ public enum ErrorCode {
     ADMIN_NOT_FOUND(HttpStatus.NOT_FOUND, "관리자 정보를 찾을 수 없어요."),
     SCHOOL_NOT_FOUND(HttpStatus.NOT_FOUND, "소속 학교를 찾을 수 없어요."),
     SUBJECT_NOT_FOUND(HttpStatus.NOT_FOUND, "소속 학교에서 과목을 찾을 수 없어요."),
+    TEACHER_NOT_FOUND(HttpStatus.NOT_FOUND, "선생님 정보를 찾을 수 없어요."),
     PLACE_NOT_FOUND(HttpStatus.NOT_FOUND, "해당 층에서 교무실을 찾을 수 없어요."),
     CALENDAR_SETTING_NOT_FOUND(HttpStatus.NOT_FOUND, "캘린더 설정을 찾을 수 없어요."),
     CALENDAR_SCHEDULE_NOT_FOUND(HttpStatus.NOT_FOUND, "일정을 찾을 수 없어요."),

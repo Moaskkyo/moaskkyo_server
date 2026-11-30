@@ -16,7 +16,6 @@ import com.moaskkyo.server.global.error.BusinessException;
 import com.moaskkyo.server.global.error.ErrorCode;
 import com.moaskkyo.server.global.error.ErrorResponse.FieldErrorDetail;
 import java.util.List;
-import java.util.Objects;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
@@ -58,13 +57,7 @@ public class CreateTeacherService {
 
         String name = request.getName();
         List<Teacher> sameNameTeachers = teacherRepository.findAllBySchoolAndNameOrderByTeacherId(school, name);
-        String suffix = null;
-        if (!sameNameTeachers.isEmpty()) {
-            if (!Boolean.TRUE.equals(request.getConfirmSameName())) {
-                throw new BusinessException(ErrorCode.TEACHER_SAME_NAME_EXISTS);
-            }
-            suffix = assignSuffixes(sameNameTeachers);
-        }
+        String suffix = TeacherNameSuffix.assign(sameNameTeachers, request.getConfirmSameName());
 
         Teacher teacher = teacherRepository.save(Teacher.builder()
                 .school(school)
@@ -83,24 +76,5 @@ public class CreateTeacherService {
                 .floor(place == null ? null : place.getFloor())
                 .officeName(place == null ? null : place.getName())
                 .build();
-    }
-
-    private String assignSuffixes(List<Teacher> teachers) {
-        char nextSuffix = (char) (teachers.stream()
-                .map(Teacher::getSuffix)
-                .filter(Objects::nonNull)
-                .mapToInt(suffix -> suffix.charAt(0))
-                .max()
-                .orElse('A' - 1) + 1);
-        List<Teacher> teachersWithoutSuffix = teachers.stream()
-                .filter(teacher -> teacher.getSuffix() == null)
-                .toList();
-        if (nextSuffix + teachersWithoutSuffix.size() > 'Z') {
-            throw new BusinessException(ErrorCode.TEACHER_SAME_NAME_LIMIT_REACHED);
-        }
-        for (Teacher teacher : teachersWithoutSuffix) {
-            teacher.assignSuffix(nextSuffix++);
-        }
-        return String.valueOf(nextSuffix);
     }
 }

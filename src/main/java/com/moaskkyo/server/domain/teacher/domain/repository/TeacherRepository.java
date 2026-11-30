@@ -15,6 +15,8 @@ public interface TeacherRepository extends JpaRepository<Teacher, Long> {
 
     List<Teacher> findAllBySchoolAndNameOrderByTeacherId(School school, String name);
 
+    Optional<Teacher> findByTeacherIdAndSchool(Long teacherId, School school);
+
     @Query("""
             select t from Teacher t
             left join fetch t.subject
