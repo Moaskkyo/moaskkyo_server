@@ -21,6 +21,7 @@ public class GlobalExceptionHandler {
     public static final String UK_USER_PHONE_NUMBER = "uk_user_phone_number";
     public static final String UK_USER_SCHOOL_STUDENT = "uk_user_school_student";
     public static final String UK_CALENDAR_DETAIL_USER_NEIS_KEY = "uk_calendar_detail_user_neis_key";
+    public static final String UK_USER_DDAY_USER_TITLE_TARGET_DATE = "uk_user_dday_user_title_target_date";
 
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ErrorResponse> handleBusiness(BusinessException e) {
@@ -75,6 +76,9 @@ public class GlobalExceptionHandler {
         }
         if (detail.contains(Place.UNIQUE_SCHOOL_TYPE_FLOOR_NAME)) {
             return toResponse(ErrorCode.PLACE_ALREADY_EXISTS);
+        }
+        if (detail.contains(UK_USER_DDAY_USER_TITLE_TARGET_DATE)) {
+            return toResponse(ErrorCode.USER_DDAY_ALREADY_EXISTS);
         }
         log.error("처리하지 못한 DB 무결성 오류", e);
         return toResponse(ErrorCode.INTERNAL_SERVER_ERROR);
