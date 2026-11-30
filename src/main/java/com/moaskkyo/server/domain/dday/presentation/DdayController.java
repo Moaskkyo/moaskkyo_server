@@ -8,6 +8,7 @@ import com.moaskkyo.server.domain.dday.service.DeleteMyDdayService;
 import com.moaskkyo.server.domain.dday.service.GetMyDdayListService;
 import com.moaskkyo.server.global.auth.JwtTokenProvider;
 import com.moaskkyo.server.global.auth.Role;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -34,7 +35,7 @@ public class DdayController {
     @ResponseStatus(HttpStatus.CREATED)
     public CreateMyDdayResponse createMyDday(
             @AuthenticationPrincipal Jwt jwt,
-            @RequestBody CreateMyDdayRequest request) {
+            @Valid @RequestBody CreateMyDdayRequest request) {
         Long userId = Long.valueOf(jwt.getSubject());
         Role role = Role.valueOf(jwt.getClaimAsString(JwtTokenProvider.CLAIM_ROLE));
         return createMyDdayService.execute(userId, role, request);

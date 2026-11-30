@@ -32,17 +32,12 @@ public class CreateMyDdayService {
         }
 
         // 앞뒤 공백 탓에 같은 일정이 중복으로 등록되지 않도록 다듬어서 쓴다.
-        String title = request.getTitle() == null ? null : request.getTitle().strip();
+        String title = request.getTitle().strip();
         LocalDate targetDate = request.getTargetDate();
         LocalDate today = LocalDate.now(clock);
         // 지난 일정은 등록하자마자 사라질 D-day라 처음부터 받지 않는다.
         // 담을 수 없는 연도까지 받으면 남은 일수가 int 범위를 넘어 엉뚱한 값이 되므로 함께 막는다.
-        if (title == null
-                || title.isBlank()
-                || title.length() > UserDday.TITLE_MAX_LENGTH
-                || targetDate == null
-                || targetDate.isBefore(today)
-                || targetDate.getYear() > UserDday.TARGET_DATE_MAX_YEAR) {
+        if (targetDate.isBefore(today) || targetDate.getYear() > UserDday.TARGET_DATE_MAX_YEAR) {
             throw new BusinessException(ErrorCode.VALIDATION_FAILED);
         }
 
