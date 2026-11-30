@@ -18,6 +18,7 @@ import com.moaskkyo.server.domain.calendar.service.UpdateCalendarDetailService;
 import com.moaskkyo.server.domain.calendar.service.DeleteCalendarDetailService;
 import com.moaskkyo.server.global.auth.JwtTokenProvider;
 import com.moaskkyo.server.global.auth.Role;
+import jakarta.validation.Valid;
 import java.time.LocalDate;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -108,7 +109,7 @@ public class CalendarController {
     @ResponseStatus(HttpStatus.CREATED)
     public void createCalendarDetail(
             @AuthenticationPrincipal Jwt jwt,
-            @RequestBody CreateCalendarDetailRequest request) {
+            @Valid @RequestBody CreateCalendarDetailRequest request) {
         Long userId = Long.valueOf(jwt.getSubject());
         Role role = Role.valueOf(jwt.getClaimAsString(JwtTokenProvider.CLAIM_ROLE));
         createCalendarDetailService.execute(userId, role, request);
@@ -119,7 +120,7 @@ public class CalendarController {
     public void updateCalendarDetail(
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long calendarDetailId,
-            @RequestBody UpdateCalendarDetailRequest request) {
+            @Valid @RequestBody UpdateCalendarDetailRequest request) {
         Long userId = Long.valueOf(jwt.getSubject());
         Role role = Role.valueOf(jwt.getClaimAsString(JwtTokenProvider.CLAIM_ROLE));
         updateCalendarDetailService.execute(userId, role, calendarDetailId, request);
