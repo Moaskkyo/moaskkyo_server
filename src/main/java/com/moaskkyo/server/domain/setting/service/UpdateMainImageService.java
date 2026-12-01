@@ -28,7 +28,7 @@ public class UpdateMainImageService {
         UserSetting setting = userSettingRepository.findByUserUserId(userId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND));
         Path temp = mainImageStorage.writeTemp(image);
-        String fileName = userId + ".png";
+        String fileName = userId + "." + mainImageStorage.extensionOf(temp);
         setting.changeMainImage(fileName);
         mainImageStorage.replace(temp, fileName);
         return MainImageResponse.builder()

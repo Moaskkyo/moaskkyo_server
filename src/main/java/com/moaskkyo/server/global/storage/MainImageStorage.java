@@ -7,7 +7,6 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
-import java.util.Arrays;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -21,15 +20,16 @@ public class MainImageStorage {
     public static final String URL_PREFIX = "/files/main-images/";
     public static final String DEFAULT_IMAGE_URL = URL_PREFIX + "default.png";
 
-    private static final String PNG_CONTENT_TYPE = "image/png";
-    private static final byte[] PNG_SIGNATURE = {(byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A};
+    private static final String TEMP_SUFFIX = ".tmp";
 
     private final MainImageProperties properties;
 
     public Path writeTemp(MultipartFile image) {
-        if (image == null || image.isEmpty() || !PNG_CONTENT_TYPE.equals(image.getContentType())) {
+        if (image == null || image.isEmpty()) {
             throw new BusinessException(ErrorCode.INVALID_IMAGE_TYPE);
         }
+        ImageType type = ImageType.fromContentType(image.getContentType())
+                .orElseThrow(() -> new BusinessException(ErrorCode.INVALID_IMAGE_TYPE));
         if (image.getSize() > properties.maxSizeBytes()) {
             throw new BusinessException(ErrorCode.IMAGE_TOO_LARGE);
         }
@@ -37,11 +37,11 @@ public class MainImageStorage {
         try {
             Files.createDirectories(directory());
             try (InputStream in = image.getInputStream()) {
-                if (!Arrays.equals(in.readNBytes(PNG_SIGNATURE.length), PNG_SIGNATURE)) {
+                if (!type.matches(in.readNBytes(ImageType.HEADER_LENGTH))) {
                     throw new BusinessException(ErrorCode.INVALID_IMAGE_TYPE);
                 }
             }
-            temp = Files.createTempFile(directory(), "upload-", ".tmp");
+            temp = Files.createTempFile(directory(), "upload-", "." + type.getExtension() + TEMP_SUFFIX);
             try (InputStream in = image.getInputStream()) {
                 Files.copy(in, temp, StandardCopyOption.REPLACE_EXISTING);
             }
@@ -53,6 +53,12 @@ public class MainImageStorage {
         }
     }
 
+    public String extensionOf(Path temp) {
+        String name = temp.getFileName().toString();
+        String withoutSuffix = name.substring(0, name.length() - TEMP_SUFFIX.length());
+        return withoutSuffix.substring(withoutSuffix.lastIndexOf('.') + 1);
+    }
+
     public void replace(Path temp, String fileName) {
         try {
             Files.move(temp, directory().resolve(fileName), StandardCopyOption.REPLACE_EXISTING);
@@ -60,6 +66,13 @@ public class MainImageStorage {
             log.error("메인 이미지 저장에 실패했습니다.", e);
             delete(temp);
             throw new BusinessException(ErrorCode.INTERNAL_SERVER_ERROR);
+        }
+        String baseName = fileName.substring(0, fileName.lastIndexOf('.'));
+        for (ImageType type : ImageType.values()) {
+            String other = baseName + "." + type.getExtension();
+            if (!other.equals(fileName)) {
+                delete(directory().resolve(other));
+            }
         }
     }
 
