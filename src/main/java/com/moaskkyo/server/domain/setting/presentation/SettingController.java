@@ -2,7 +2,9 @@ package com.moaskkyo.server.domain.setting.presentation;
 
 import com.moaskkyo.server.domain.setting.presentation.dto.request.UpdateBirthdaySettingRequest;
 import com.moaskkyo.server.domain.setting.presentation.dto.response.BirthdaySettingResponse;
+import com.moaskkyo.server.domain.setting.presentation.dto.response.MainImageResponse;
 import com.moaskkyo.server.domain.setting.service.GetBirthdaySettingService;
+import com.moaskkyo.server.domain.setting.service.GetMainImageService;
 import com.moaskkyo.server.domain.setting.service.UpdateBirthdaySettingService;
 import com.moaskkyo.server.global.auth.JwtTokenProvider;
 import com.moaskkyo.server.global.auth.Role;
@@ -25,6 +27,7 @@ public class SettingController {
 
     private final GetBirthdaySettingService getBirthdaySettingService;
     private final UpdateBirthdaySettingService updateBirthdaySettingService;
+    private final GetMainImageService getMainImageService;
 
     @GetMapping("/birthday")
     @ResponseStatus(HttpStatus.OK)
@@ -42,5 +45,13 @@ public class SettingController {
         Long userId = Long.valueOf(jwt.getSubject());
         Role role = Role.valueOf(jwt.getClaimAsString(JwtTokenProvider.CLAIM_ROLE));
         return updateBirthdaySettingService.execute(userId, role, request);
+    }
+
+    @GetMapping("/image")
+    @ResponseStatus(HttpStatus.OK)
+    public MainImageResponse getMainImage(@AuthenticationPrincipal Jwt jwt) {
+        Long userId = Long.valueOf(jwt.getSubject());
+        Role role = Role.valueOf(jwt.getClaimAsString(JwtTokenProvider.CLAIM_ROLE));
+        return getMainImageService.execute(userId, role);
     }
 }
