@@ -68,6 +68,10 @@ public class Teacher {
         this.suffix = String.valueOf(suffix);
     }
 
+    public void clearSuffix() {
+        this.suffix = null;
+    }
+
     public String getDisplayName() {
         return suffix == null ? name : name + suffix;
     }
