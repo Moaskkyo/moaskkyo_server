@@ -17,6 +17,16 @@ public interface TeacherRepository extends JpaRepository<Teacher, Long> {
 
     List<Teacher> findAllBySchoolAndNameOrderByTeacherId(School school, String name);
 
+    // 학생이 보는 위치 조회라 학교 전체를 이름순으로 내린다.
+    // 구분 문자가 없는 선생님이 앞에 오도록 suffix를 이름 다음 기준으로 둔다.
+    @Query("""
+            select t from Teacher t
+            left join fetch t.place
+            where t.school.schoolId = :schoolId
+            order by t.name asc, t.suffix asc, t.teacherId asc
+            """)
+    List<Teacher> findAllWithPlaceBySchoolId(@Param("schoolId") Long schoolId);
+
     @Query("""
             select t from Teacher t
             left join fetch t.subject
