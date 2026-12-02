@@ -30,7 +30,7 @@ jwt:
   refresh-expiration-seconds: 1209600
 
 neis:
-  api-key: ${NEIS_API_KEY:}
+  api-key: ${VITE_NEIS_KEY:${NEIS_API_KEY:}}
 
 holiday:
   service-key: ${HOLIDAY_SERVICE_KEY:}
