@@ -2,7 +2,6 @@ package com.moaskkyo.server.domain.teacher.service;
 
 import com.moaskkyo.server.domain.admin.domain.repository.AdminRepository;
 import com.moaskkyo.server.domain.place.domain.Place;
-import com.moaskkyo.server.domain.place.domain.PlaceType;
 import com.moaskkyo.server.domain.place.domain.repository.PlaceRepository;
 import com.moaskkyo.server.domain.place.presentation.dto.request.CreatePlaceRequest;
 import com.moaskkyo.server.domain.place.service.CreatePlaceService;
@@ -79,11 +78,10 @@ public class UpdateTeacherService {
     }
 
     private Place resolveOffice(Long adminId, School school, int floor, String officeName) {
-        PlaceType type = PlaceType.TEACHER_OFFICE;
-        if (!placeRepository.existsBySchoolSchoolIdAndTypeAndFloor(school.getSchoolId(), type, floor)) {
+        if (!placeRepository.existsBySchoolSchoolIdAndFloor(school.getSchoolId(), floor)) {
             throw invalidField("floor", "소속 학교의 교무실 층을 선택해 주세요.");
         }
-        return placeRepository.findBySchoolAndTypeAndFloorAndName(school, type, floor, officeName)
+        return placeRepository.findBySchoolAndFloorAndName(school, floor, officeName)
                 .orElseGet(() -> {
                     Long placeId = createPlaceService.execute(adminId, new CreatePlaceRequest(officeName, floor))
                             .getPlaceId();

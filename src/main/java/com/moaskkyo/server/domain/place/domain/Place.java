@@ -3,8 +3,6 @@ package com.moaskkyo.server.domain.place.domain;
 import com.moaskkyo.server.domain.school.domain.School;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -21,14 +19,14 @@ import lombok.NoArgsConstructor;
 @Getter
 @Entity
 @Table(name = "place", uniqueConstraints = {
-        @UniqueConstraint(name = Place.UNIQUE_SCHOOL_TYPE_FLOOR_NAME,
-                columnNames = {"school_id", "type", "floor", "name"})
+        @UniqueConstraint(name = Place.UNIQUE_SCHOOL_FLOOR_NAME,
+                columnNames = {"school_id", "floor", "name"})
 })
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Place {
 
     public static final int NAME_MAX_LENGTH = 255;
-    public static final String UNIQUE_SCHOOL_TYPE_FLOOR_NAME = "uk_place_school_type_floor_name";
+    public static final String UNIQUE_SCHOOL_FLOOR_NAME = "uk_place_school_floor_name";
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -45,15 +43,15 @@ public class Place {
     @Column(name = "floor", nullable = false)
     private int floor;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "type", nullable = false)
-    private PlaceType type;
-
     @Builder
-    private Place(School school, String name, int floor, PlaceType type) {
+    private Place(School school, String name, int floor) {
         this.school = school;
         this.name = name;
         this.floor = floor;
-        this.type = type;
+    }
+
+    public void update(String name, int floor) {
+        this.name = name;
+        this.floor = floor;
     }
 }

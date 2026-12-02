@@ -2,7 +2,6 @@ package com.moaskkyo.server.domain.place.service;
 
 import com.moaskkyo.server.domain.admin.domain.repository.AdminRepository;
 import com.moaskkyo.server.domain.place.domain.Place;
-import com.moaskkyo.server.domain.place.domain.PlaceType;
 import com.moaskkyo.server.domain.place.domain.repository.PlaceRepository;
 import com.moaskkyo.server.domain.school.domain.School;
 import com.moaskkyo.server.domain.school.domain.repository.SchoolRepository;
@@ -29,7 +28,7 @@ public class DeletePlaceService {
                 .orElseThrow(() -> new BusinessException(ErrorCode.UNAUTHORIZED));
         School school = schoolRepository.findByIdForUpdate(schoolId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.SCHOOL_NOT_FOUND));
-        Place place = placeRepository.findByPlaceIdAndSchoolAndType(placeId, school, PlaceType.TEACHER_OFFICE)
+        Place place = placeRepository.findByPlaceIdAndSchool(placeId, school)
                 .orElseThrow(() -> new BusinessException(ErrorCode.PLACE_NOT_FOUND));
 
         teacherRepository.clearPlace(place);

@@ -2,7 +2,6 @@ package com.moaskkyo.server.domain.teacher.service;
 
 import com.moaskkyo.server.domain.admin.domain.repository.AdminRepository;
 import com.moaskkyo.server.domain.place.domain.Place;
-import com.moaskkyo.server.domain.place.domain.PlaceType;
 import com.moaskkyo.server.domain.place.domain.repository.PlaceRepository;
 import com.moaskkyo.server.domain.school.domain.repository.SchoolRepository;
 import com.moaskkyo.server.domain.subject.domain.Subject;
@@ -35,7 +34,7 @@ public class GetTeacherListService {
         }
 
         if (floor != null
-                && !placeRepository.existsBySchoolSchoolIdAndTypeAndFloor(schoolId, PlaceType.TEACHER_OFFICE, floor)) {
+                && !placeRepository.existsBySchoolSchoolIdAndFloor(schoolId, floor)) {
             ErrorCode code = ErrorCode.VALIDATION_FAILED;
             throw new BusinessException(code, code.getMessage(),
                     List.of(new FieldErrorDetail("floor", "소속 학교의 교무실 층을 선택해 주세요.")));

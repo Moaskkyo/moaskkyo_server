@@ -74,7 +74,7 @@ public class GlobalExceptionHandler {
         if (detail.contains(UK_CALENDAR_DETAIL_USER_NEIS_KEY)) {
             return toResponse(ErrorCode.CALENDAR_DETAIL_ALREADY_EXISTS);
         }
-        if (detail.contains(Place.UNIQUE_SCHOOL_TYPE_FLOOR_NAME)) {
+        if (detail.contains(Place.UNIQUE_SCHOOL_FLOOR_NAME)) {
             return toResponse(ErrorCode.PLACE_ALREADY_EXISTS);
         }
         if (detail.contains(UK_USER_DDAY_USER_TITLE_TARGET_DATE)) {
