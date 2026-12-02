@@ -1,7 +1,6 @@
 package com.moaskkyo.server.domain.teacher.service;
 
 import com.moaskkyo.server.domain.place.domain.Place;
-import com.moaskkyo.server.domain.place.domain.PlaceType;
 import com.moaskkyo.server.domain.school.domain.School;
 import com.moaskkyo.server.domain.teacher.domain.Teacher;
 import com.moaskkyo.server.domain.teacher.domain.repository.TeacherRepository;
@@ -42,9 +41,7 @@ public class GetTeacherLocationListService {
     }
 
     private TeacherLocationSummaryResponse toSummary(Teacher teacher) {
-        // 교무실만 위치로 본다. 이동교실이 배정돼 있으면 위치가 없는 것으로 내린다.
-        Place place = teacher.getPlace();
-        Place office = place != null && place.getType() == PlaceType.TEACHER_OFFICE ? place : null;
+        Place office = teacher.getPlace();
 
         return TeacherLocationSummaryResponse.builder()
                 .teacherId(teacher.getTeacherId())

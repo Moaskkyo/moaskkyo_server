@@ -1,10 +1,13 @@
 package com.moaskkyo.server.domain.place.presentation;
 
 import com.moaskkyo.server.domain.place.presentation.dto.request.CreatePlaceRequest;
-import com.moaskkyo.server.domain.place.presentation.dto.response.CreatePlaceResponse;
+import com.moaskkyo.server.domain.place.presentation.dto.response.PlaceResponse;
 import com.moaskkyo.server.domain.place.presentation.dto.response.DeletePlaceResponse;
 import com.moaskkyo.server.domain.place.service.CreatePlaceService;
 import com.moaskkyo.server.domain.place.service.DeletePlaceService;
+import com.moaskkyo.server.domain.place.presentation.dto.request.UpdatePlaceRequest;
+import com.moaskkyo.server.domain.place.service.UpdatePlaceService;
+import org.springframework.web.bind.annotation.PatchMapping;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -26,12 +29,20 @@ public class PlaceController {
     private final CreatePlaceService createPlaceService;
     private final DeletePlaceService deletePlaceService;
 
+    private final UpdatePlaceService updatePlaceService;
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public CreatePlaceResponse createPlace(
+    public PlaceResponse createPlace(
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody CreatePlaceRequest request) {
         return createPlaceService.execute(Long.valueOf(jwt.getSubject()), request);
+    }
+
+    @PatchMapping("/{placeId}")
+    public PlaceResponse updatePlace(@AuthenticationPrincipal Jwt jwt, @PathVariable Long placeId,
+            @Valid @RequestBody UpdatePlaceRequest request) {
+        return updatePlaceService.execute(Long.valueOf(jwt.getSubject()), placeId, request);
     }
 
     @DeleteMapping("/{placeId}")

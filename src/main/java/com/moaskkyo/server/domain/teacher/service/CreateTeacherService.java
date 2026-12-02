@@ -2,7 +2,6 @@ package com.moaskkyo.server.domain.teacher.service;
 
 import com.moaskkyo.server.domain.admin.domain.repository.AdminRepository;
 import com.moaskkyo.server.domain.place.domain.Place;
-import com.moaskkyo.server.domain.place.domain.PlaceType;
 import com.moaskkyo.server.domain.place.domain.repository.PlaceRepository;
 import com.moaskkyo.server.domain.school.domain.School;
 import com.moaskkyo.server.domain.school.domain.repository.SchoolRepository;
@@ -52,7 +51,7 @@ public class CreateTeacherService {
                 : subjectRepository.findBySubjectIdAndSchoolSchoolId(request.getSubjectId(), schoolId)
                         .orElseThrow(() -> new BusinessException(ErrorCode.SUBJECT_NOT_FOUND));
         Place place = floor == null ? null
-                : placeRepository.findBySchoolAndTypeAndFloorAndName(school, PlaceType.TEACHER_OFFICE, floor, officeName)
+                : placeRepository.findBySchoolAndFloorAndName(school, floor, officeName)
                         .orElseThrow(() -> new BusinessException(ErrorCode.PLACE_NOT_FOUND));
 
         String name = request.getName();
