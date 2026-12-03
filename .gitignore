@@ -12,5 +12,7 @@ build/
 
 # Env
 .env
+# 로컬 테스트 계정·데이터 (팀 내부용, 커밋하지 않는다)
+docs/db/local-seed.sql
 
 uploads/
