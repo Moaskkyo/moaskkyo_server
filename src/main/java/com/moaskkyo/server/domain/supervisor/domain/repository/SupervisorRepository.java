@@ -20,4 +20,11 @@ public interface SupervisorRepository extends JpaRepository<Supervisor, Long> {
             + "order by s.floor asc, s.supervisorId asc")
     List<Supervisor> findAllWithTeacherBySchoolIdAndDate(@Param("schoolId") Long schoolId,
                                                          @Param("date") LocalDate date);
+
+    @Modifying
+    @Query("delete from Supervisor s where s.date = :date and s.floor = :floor "
+            + "and s.teacher.teacherId in (select t.teacherId from Teacher t where t.school.schoolId = :schoolId)")
+    void deleteAllBySchoolIdAndDateAndFloor(@Param("schoolId") Long schoolId,
+                                            @Param("date") LocalDate date,
+                                            @Param("floor") int floor);
 }
