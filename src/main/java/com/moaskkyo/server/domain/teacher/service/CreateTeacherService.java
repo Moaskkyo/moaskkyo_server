@@ -3,6 +3,8 @@ package com.moaskkyo.server.domain.teacher.service;
 import com.moaskkyo.server.domain.admin.domain.repository.AdminRepository;
 import com.moaskkyo.server.domain.place.domain.Place;
 import com.moaskkyo.server.domain.place.domain.repository.PlaceRepository;
+import com.moaskkyo.server.domain.place.presentation.dto.request.CreatePlaceRequest;
+import com.moaskkyo.server.domain.place.service.CreatePlaceService;
 import com.moaskkyo.server.domain.school.domain.School;
 import com.moaskkyo.server.domain.school.domain.repository.SchoolRepository;
 import com.moaskkyo.server.domain.subject.domain.Subject;
@@ -29,6 +31,7 @@ public class CreateTeacherService {
     private final SubjectRepository subjectRepository;
     private final PlaceRepository placeRepository;
     private final TeacherRepository teacherRepository;
+    private final CreatePlaceService createPlaceService;
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public CreateTeacherResponse execute(Long adminId, CreateTeacherRequest request) {
@@ -50,9 +53,12 @@ public class CreateTeacherService {
         Subject subject = request.getSubjectId() == null ? null
                 : subjectRepository.findBySubjectIdAndSchoolSchoolId(request.getSubjectId(), schoolId)
                         .orElseThrow(() -> new BusinessException(ErrorCode.SUBJECT_NOT_FOUND));
+        // 처음 쓰는 층·교무실이면 장소를 새로 만든다. (선생님 수정과 같은 규칙)
         Place place = floor == null ? null
                 : placeRepository.findBySchoolAndFloorAndName(school, floor, officeName)
-                        .orElseThrow(() -> new BusinessException(ErrorCode.PLACE_NOT_FOUND));
+                        .orElseGet(() -> placeRepository.getReferenceById(createPlaceService
+                                .execute(adminId, new CreatePlaceRequest(officeName, floor))
+                                .getPlaceId()));
 
         String name = request.getName();
         List<Teacher> sameNameTeachers = teacherRepository.findAllBySchoolAndNameOrderByTeacherId(school, name);

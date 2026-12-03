@@ -77,10 +77,8 @@ public class UpdateTeacherService {
         }
     }
 
+    // 처음 쓰는 층·교무실이면 장소를 새로 만든다.
     private Place resolveOffice(Long adminId, School school, int floor, String officeName) {
-        if (!placeRepository.existsBySchoolSchoolIdAndFloor(school.getSchoolId(), floor)) {
-            throw invalidField("floor", "소속 학교의 교무실 층을 선택해 주세요.");
-        }
         return placeRepository.findBySchoolAndFloorAndName(school, floor, officeName)
                 .orElseGet(() -> {
                     Long placeId = createPlaceService.execute(adminId, new CreatePlaceRequest(officeName, floor))

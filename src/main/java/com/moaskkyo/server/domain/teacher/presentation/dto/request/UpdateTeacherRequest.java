@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.moaskkyo.server.domain.place.domain.Place;
 import com.moaskkyo.server.domain.teacher.domain.Teacher;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Size;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -17,6 +19,8 @@ public class UpdateTeacherRequest {
     @Size(min = 1, max = Teacher.NAME_MAX_LENGTH, message = "선생님 이름은 1자 이상 {max}자 이하로 입력해 주세요.")
     private String name;
     private Long subjectId;
+    @Min(value = 1, message = "층은 1층부터 9층까지 입력해 주세요.")
+    @Max(value = 9, message = "층은 1층부터 9층까지 입력해 주세요.")
     private Integer floor;
 
     @Size(min = 1, max = Place.NAME_MAX_LENGTH, message = "교무실 이름은 1자 이상 {max}자 이하로 입력해 주세요.")
