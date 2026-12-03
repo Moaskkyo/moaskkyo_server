@@ -47,4 +47,8 @@ public class HomeTime {
         this.date = date;
         this.dismissalTime = dismissalTime;
     }
+
+    public void updateDismissalTime(LocalTime dismissalTime) {
+        this.dismissalTime = dismissalTime;
+    }
 }
