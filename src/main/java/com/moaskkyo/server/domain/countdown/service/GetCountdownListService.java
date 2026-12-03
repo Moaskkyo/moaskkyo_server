@@ -1,5 +1,6 @@
 package com.moaskkyo.server.domain.countdown.service;
 
+import com.moaskkyo.server.domain.admin.domain.repository.AdminRepository;
 import com.moaskkyo.server.domain.countdown.domain.CountdownType;
 import com.moaskkyo.server.domain.countdown.presentation.dto.response.CountdownSummaryResponse;
 import com.moaskkyo.server.domain.countdown.presentation.dto.response.GetCountdownListResponse;
@@ -29,6 +30,7 @@ public class GetCountdownListService {
 
     private static final String HOME_TITLE = "하교";
 
+    private final AdminRepository adminRepository;
     private final UserRepository userRepository;
     private final TeacherRepository teacherRepository;
     private final HomeTimeRepository homeTimeRepository;
@@ -46,7 +48,12 @@ public class GetCountdownListService {
                 .build();
     }
 
+    // 관리자 토큰의 sub는 admin_id라 admin 테이블에서 학교를 찾는다.
     private School resolveSchool(Long userId, Role role) {
+        if (role == Role.ADMIN) {
+            return adminRepository.findSchoolByAdminId(userId)
+                    .orElseThrow(() -> new BusinessException(ErrorCode.ADMIN_NOT_FOUND));
+        }
         if (role == Role.TEACHER) {
             return teacherRepository.findWithSchoolByTeacherId(userId)
                     .map(Teacher::getSchool)
