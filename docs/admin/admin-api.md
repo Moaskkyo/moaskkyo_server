@@ -69,3 +69,19 @@
 | PUT | | `{ "date": "2026-12-07", "floor": 3, "teacherId": 7 }` | 200, `{ "floor", "teacherId", "teacherName" }` |
 
 - 이미 배정된 날짜 · 층에 PUT하면 새 선생님으로 바뀐다. (등록과 변경을 함께 처리)
+
+## 선생님 교무실 (`/api/admin/teachers`)
+
+- 등록 `POST` · 수정 `PATCH` 요청의 `floor`, `officeName` 대신 `placeId`를 보낸다.
+- 교무실은 장소 관리(`/api/admin/places`)에 먼저 등록한 것 중에서 고른다. 없는 장소면 404 `PLACE_NOT_FOUND`.
+- 수정에서 `"placeId": null`을 보내면 교무실 연결을 해제한다. 응답의 `floor`, `officeName`, `placeId`는 기존과 같다.
+
+## 학교 정보 (`/api/admin/school`)
+
+`GET /api/admin/school` → 200
+
+```json
+{ "schoolName": "대덕소프트웨어마이스터고등학교", "inviteCode": "MOA123" }
+```
+
+- `inviteCode`는 학생 회원가입에 쓰는 학교 초대 코드다. 설정 화면의 "학교 코드"에 보여 준다.
