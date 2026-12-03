@@ -4,6 +4,7 @@ import com.moaskkyo.server.domain.admin.domain.repository.AdminRepository;
 import com.moaskkyo.server.domain.calendar.domain.Academic;
 import com.moaskkyo.server.domain.calendar.domain.repository.AcademicRepository;
 import com.moaskkyo.server.domain.calendar.service.CreateAcademicScheduleService;
+import com.moaskkyo.server.domain.calendar.service.DeleteAcademicScheduleService;
 import com.moaskkyo.server.domain.calendar.service.GetAdminAcademicScheduleListService;
 import com.moaskkyo.server.domain.calendar.service.UpdateAcademicScheduleService;
 import com.moaskkyo.server.domain.school.domain.School;
@@ -57,6 +58,9 @@ class AdminAcademicScheduleUpdateTest {
 
     @MockitoBean
     private GetAdminAcademicScheduleListService listService;
+
+    @MockitoBean
+    private DeleteAcademicScheduleService deleteService;
 
     @MockitoBean
     private JwtDecoder jwtDecoder;
