@@ -60,15 +60,16 @@ public class GetCalendarDetailService {
 
         // 수행평가·등록 학사일정은 같은 학교면 볼 수 있다. 다른 학교 일정은 없는 일정과 같은 404로 응답한다.
         School school = resolveSchool(userId, role);
+        // content가 비어 있는 일정도 있으므로 일정을 먼저 찾은 뒤 content를 꺼낸다. (map으로 꺼내면 null이 404가 된다)
         String content = assessmentId != null
                 ? assessmentRepository.findById(assessmentId)
                         .filter(assessment -> assessment.getSchool().getSchoolId().equals(school.getSchoolId()))
-                        .map(Assessment::getContent)
                         .orElseThrow(() -> new BusinessException(ErrorCode.CALENDAR_SCHEDULE_NOT_FOUND))
+                        .getContent()
                 : academicRepository.findById(academicId)
                         .filter(academic -> academic.getSchool().getSchoolId().equals(school.getSchoolId()))
-                        .map(Academic::getContent)
-                        .orElseThrow(() -> new BusinessException(ErrorCode.CALENDAR_SCHEDULE_NOT_FOUND));
+                        .orElseThrow(() -> new BusinessException(ErrorCode.CALENDAR_SCHEDULE_NOT_FOUND))
+                        .getContent();
         return GetCalendarDetailResponse.builder()
                 .content(content)
                 .build();
