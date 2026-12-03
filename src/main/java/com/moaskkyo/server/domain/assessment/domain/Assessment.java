@@ -23,6 +23,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Assessment {
 
+    public static final int TITLE_MAX_LENGTH = 255;
     public static final int CONTENT_MAX_LENGTH = 500;
 
     @Id
@@ -44,7 +45,7 @@ public class Assessment {
     @Column(name = "grade", nullable = false)
     private int grade;
 
-    @Column(name = "title", nullable = false)
+    @Column(name = "title", nullable = false, length = TITLE_MAX_LENGTH)
     private String title;
 
     @Column(name = "start_date", nullable = false)
@@ -61,6 +62,17 @@ public class Assessment {
     private Assessment(School school, Subject subject, int schoolYear, int grade,
                        String title, LocalDate startDate, LocalDate endDate, String content) {
         this.school = school;
+        this.subject = subject;
+        this.schoolYear = schoolYear;
+        this.grade = grade;
+        this.title = title;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.content = content;
+    }
+
+    public void update(Subject subject, int schoolYear, int grade, String title,
+                       LocalDate startDate, LocalDate endDate, String content) {
         this.subject = subject;
         this.schoolYear = schoolYear;
         this.grade = grade;
