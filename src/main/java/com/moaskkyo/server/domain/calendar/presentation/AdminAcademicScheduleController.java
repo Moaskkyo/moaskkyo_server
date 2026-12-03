@@ -5,6 +5,7 @@ import com.moaskkyo.server.domain.calendar.presentation.dto.request.UpdateAcadem
 import com.moaskkyo.server.domain.calendar.presentation.dto.response.AdminAcademicScheduleListResponse;
 import com.moaskkyo.server.domain.calendar.presentation.dto.response.CreateAcademicScheduleResponse;
 import com.moaskkyo.server.domain.calendar.service.CreateAcademicScheduleService;
+import com.moaskkyo.server.domain.calendar.service.DeleteAcademicScheduleService;
 import com.moaskkyo.server.domain.calendar.service.GetAdminAcademicScheduleListService;
 import com.moaskkyo.server.domain.calendar.service.UpdateAcademicScheduleService;
 import jakarta.validation.Valid;
@@ -14,6 +15,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -32,6 +34,7 @@ public class AdminAcademicScheduleController {
     private final GetAdminAcademicScheduleListService service;
     private final CreateAcademicScheduleService createAcademicScheduleService;
     private final UpdateAcademicScheduleService updateAcademicScheduleService;
+    private final DeleteAcademicScheduleService deleteAcademicScheduleService;
 
     @GetMapping
     public AdminAcademicScheduleListResponse getSchedules(
@@ -56,5 +59,11 @@ public class AdminAcademicScheduleController {
             @PathVariable Long academicId,
             @Valid @RequestBody UpdateAcademicScheduleRequest request) {
         updateAcademicScheduleService.execute(Long.parseLong(jwt.getSubject()), academicId, request);
+    }
+
+    @DeleteMapping("/{academicId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteSchedule(@AuthenticationPrincipal Jwt jwt, @PathVariable Long academicId) {
+        deleteAcademicScheduleService.execute(Long.parseLong(jwt.getSubject()), academicId);
     }
 }
