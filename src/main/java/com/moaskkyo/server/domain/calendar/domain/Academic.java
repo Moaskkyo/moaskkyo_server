@@ -22,6 +22,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Academic {
 
+    public static final int TITLE_MAX_LENGTH = 255;
     public static final int CONTENT_MAX_LENGTH = 500;
 
     @Id
@@ -33,7 +34,7 @@ public class Academic {
     @JoinColumn(name = "school_id", nullable = false)
     private School school;
 
-    @Column(name = "title", nullable = false)
+    @Column(name = "title", nullable = false, length = TITLE_MAX_LENGTH)
     private String title;
 
     @Column(name = "start_date", nullable = false)
@@ -52,6 +53,11 @@ public class Academic {
         this.title = title;
         this.startDate = startDate;
         this.endDate = endDate;
+        this.content = content;
+    }
+
+    public void updateDetails(String title, String content) {
+        this.title = title;
         this.content = content;
     }
 }
