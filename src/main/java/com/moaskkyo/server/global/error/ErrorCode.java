@@ -13,6 +13,7 @@ public enum ErrorCode {
     PHONE_ALREADY_REGISTERED(HttpStatus.CONFLICT, "이미 가입된 전화번호예요. 로그인해 주세요."),
     STUDENT_NUMBER_ALREADY_REGISTERED(HttpStatus.CONFLICT, "이미 가입된 학번이에요. 학년, 반, 번호를 확인해 주세요."),
     INVALID_CREDENTIALS(HttpStatus.UNAUTHORIZED, "전화번호 또는 비밀번호가 일치하지 않아요"),
+    INVALID_CURRENT_PASSWORD(HttpStatus.BAD_REQUEST, "현재 비밀번호가 일치하지 않습니다."),
     INVALID_REFRESH_TOKEN(HttpStatus.UNAUTHORIZED, "다시 로그인해 주세요."),
     UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "로그인이 필요해요."),
 

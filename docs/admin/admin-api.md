@@ -3,6 +3,13 @@
 모든 API는 `Authorization: Bearer {관리자 accessToken}`이 필요하다. 학생 · 선생님 토큰은 403.
 날짜는 `yyyy-MM-dd`, 시간은 `HH:mm`.
 
+## 비밀번호 변경
+
+`PATCH /api/admin/password`는 로그인한 관리자의 비밀번호를 변경한다.
+요청 본문에 `currentPassword`와 `newPassword`를 보낸다. 새 비밀번호는 최소 8자이고 UTF-8 기준 72바이트 이하여야 한다.
+변경에 성공하면 200과 `{ "message": "비밀번호를 변경했습니다." }`를 반환한다.
+현재 비밀번호가 틀리면 400 `INVALID_CURRENT_PASSWORD`, 입력값이 유효하지 않으면 400 `VALIDATION_FAILED`를 반환한다.
+
 ## 학사 일정 삭제
 
 `DELETE /api/admin/academics/{academicId}` → 204. 없는 일정이면 404 `CALENDAR_SCHEDULE_NOT_FOUND`
