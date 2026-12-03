@@ -42,4 +42,16 @@ public interface ExamTimetableRepository extends JpaRepository<ExamTimetable, Lo
     void deleteAllByExamAndClasses(@Param("school") School school, @Param("schoolYear") int schoolYear,
             @Param("semester") int semester, @Param("type") ExamType type, @Param("grade") int grade,
             @Param("classNumbers") Collection<Integer> classNumbers);
+
+    // classNumber가 null이면 학년 전체 반을 지운다.
+    @Modifying
+    @Query("""
+            delete from ExamTimetable e
+            where e.school.schoolId = :schoolId and e.schoolYear = :schoolYear and e.semester = :semester
+              and e.type = :type and e.grade = :grade
+              and (:classNumber is null or e.classNumber = :classNumber)
+            """)
+    int deleteAllByExam(@Param("schoolId") Long schoolId, @Param("schoolYear") int schoolYear,
+            @Param("semester") int semester, @Param("type") ExamType type, @Param("grade") int grade,
+            @Param("classNumber") Integer classNumber);
 }

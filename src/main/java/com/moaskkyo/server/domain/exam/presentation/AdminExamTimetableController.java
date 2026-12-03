@@ -4,6 +4,7 @@ import com.moaskkyo.server.domain.exam.domain.ExamType;
 import com.moaskkyo.server.domain.exam.presentation.dto.request.UpdateExamTimetableRequest;
 import com.moaskkyo.server.domain.exam.presentation.dto.response.ExamTimetableSummaryResponse;
 import com.moaskkyo.server.domain.exam.presentation.dto.response.UpdateExamTimetableResponse;
+import com.moaskkyo.server.domain.exam.service.DeleteExamTimetableService;
 import com.moaskkyo.server.domain.exam.service.GetExamTimetableListService;
 import com.moaskkyo.server.domain.exam.service.UpdateExamTimetableService;
 import jakarta.validation.Valid;
@@ -15,6 +16,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -30,6 +32,7 @@ public class AdminExamTimetableController {
 
     private final GetExamTimetableListService getExamTimetableListService;
     private final UpdateExamTimetableService updateExamTimetableService;
+    private final DeleteExamTimetableService deleteExamTimetableService;
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
@@ -50,5 +53,19 @@ public class AdminExamTimetableController {
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody UpdateExamTimetableRequest request) {
         return updateExamTimetableService.execute(Long.parseLong(jwt.getSubject()), request);
+    }
+
+    // classNumber를 비우면 학년 전체 반
+    @DeleteMapping
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteExamTimetable(
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestParam @Positive int schoolYear,
+            @RequestParam @Min(1) @Max(2) int semester,
+            @RequestParam ExamType type,
+            @RequestParam @Positive int grade,
+            @RequestParam(required = false) @Positive Integer classNumber) {
+        deleteExamTimetableService.execute(Long.parseLong(jwt.getSubject()),
+                schoolYear, semester, type, grade, classNumber);
     }
 }
